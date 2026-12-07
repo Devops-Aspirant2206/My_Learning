@@ -1,0 +1,29 @@
+pipeline {
+    agent {
+       label "Slave" 
+    }
+
+    stages {
+      stage("Checkout Code") {
+        steps{
+            git "https://github.com/Devops-Aspirant2206/JenLab1.git"
+         }
+      }
+        stage("Build Docker images") {
+         steps{
+            sh "docker build -t python-first-demo ."
+         }
+      }
+        stage("remove the old container") {
+         steps{
+            sh "docker rm -f flask-container || true"
+         }
+      }  
+        stage("Run the contianer") {
+         steps{
+            sh "docker run -d 5000:5000 flask-container"
+         }
+      } 
+      
+    }
+}
